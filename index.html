@@ -121,6 +121,7 @@ header.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(14px);box-
       <span>brito<b>web</b></span>
     </a>
     <ul id="menu">
+      <li><a href="#portfolio">Portfólio</a></li>
       <li><a href="#segmentos">Para quem</a></li>
       <li><a href="#google">Google</a></li>
       <li><a href="#regiao">Região</a></li>
@@ -316,6 +317,61 @@ header.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(14px);box-
         <h3>Profissionais e serviços</h3>
         <p>Advogados, contadores, corretores e autônomos com uma página que gera autoridade.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTFÓLIO ============ -->
+<style>
+.pf-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin-top:50px}
+.pf{grid-column:span 2;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.pf:nth-child(-n+2){grid-column:span 3}
+.pf:hover{transform:translateY(-6px);box-shadow:0 30px 60px -30px rgba(13,19,33,.35)}
+.pf-shot{background:#f1f3f8;border-bottom:1px solid var(--line)}
+.pf-bar{display:flex;align-items:center;gap:6px;padding:9px 12px}
+.pf-bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57;flex:none}
+.pf-bar i:nth-child(2){background:#febc2e}.pf-bar i:nth-child(3){background:#28c840}
+.pf-bar span{margin-left:8px;font-size:.72rem;color:var(--mut);background:#fff;border-radius:6px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pf-shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;transition:transform .6s}
+.pf:hover .pf-shot img{transform:scale(1.03)}
+.pf-shot{overflow:hidden}
+.pf-info{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.pf-info>div{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pf-tag{background:#eef3ff;color:var(--blue2);font-weight:700;font-size:.78rem;padding:4px 10px;border-radius:100px}
+.pf-city{background:var(--bg);color:var(--ink2);font-size:.78rem;padding:4px 10px;border-radius:100px}
+.pf h3{font-size:1.2rem;margin-bottom:6px}
+.pf p{color:var(--ink2);font-size:.95rem;flex:1}
+.pf-link{margin-top:14px;font-weight:700;color:var(--blue);font-size:.95rem}
+@media (max-width:900px){.pf-grid{grid-template-columns:minmax(0,1fr)}.pf,.pf:nth-child(-n+2){grid-column:auto}}
+</style>
+<section id="portfolio" style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Portfólio</span>
+      <h2>Sites que já estão no ar.</h2>
+      <p class="sub">Empresas de vários segmentos e cidades que já recebem clientes pelo site. Clique para ver cada um funcionando.</p>
+    </div>
+    <div class="pf-grid">
+      <a class="pf reveal" href="https://silcleansertaozinho.com.br/" target="_blank" rel="noopener" data-proj="SilClean">
+        <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span class="mono">silcleansertaozinho.com.br</span></div><img src="/portfolio/silclean.webp" alt="Página inicial do site SilClean" width="960" height="540" loading="lazy"></div>
+        <div class="pf-info"><div><span class="pf-tag">Higienização de estofados</span><span class="pf-city">Sertãozinho · SP</span></div><h3>SilClean</h3><p>Site com serviços, depoimentos e orçamento direto no WhatsApp.</p><span class="pf-link">Ver site no ar →</span></div>
+      </a>
+      <a class="pf reveal d1" href="https://pousadaportoparaiso.com.br/" target="_blank" rel="noopener" data-proj="Pousada Porto Paraíso">
+        <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span class="mono">pousadaportoparaiso.com.br</span></div><img src="/portfolio/pousada.webp" alt="Página inicial do site Pousada Porto Paraíso" width="960" height="540" loading="lazy"></div>
+        <div class="pf-info"><div><span class="pf-tag">Pousada</span><span class="pf-city">Guarujá · SP</span></div><h3>Pousada Porto Paraíso</h3><p>Site com acomodações, avaliações, localização e reserva pelo WhatsApp.</p><span class="pf-link">Ver site no ar →</span></div>
+      </a>
+      <a class="pf reveal" href="https://paparazzijardim.com.br/" target="_blank" rel="noopener" data-proj="Paparazzi Jardim">
+        <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span class="mono">paparazzijardim.com.br</span></div><img src="/portfolio/paparazzi.webp" alt="Página inicial do site Paparazzi Jardim" width="960" height="540" loading="lazy"></div>
+        <div class="pf-info"><div><span class="pf-tag">Fotografia</span><span class="pf-city">Ilhéus · BA</span></div><h3>Paparazzi Jardim</h3><p>Portfólio de ensaios na praia e em resorts, com agendamento pelo WhatsApp.</p><span class="pf-link">Ver site no ar →</span></div>
+      </a>
+      <a class="pf reveal d1" href="https://mahalopersonalizado.com.br/" target="_blank" rel="noopener" data-proj="Mahalo Personalizado">
+        <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span class="mono">mahalopersonalizado.com.br</span></div><img src="/portfolio/mahalo.webp" alt="Página inicial do site Mahalo Personalizado" width="960" height="540" loading="lazy"></div>
+        <div class="pf-info"><div><span class="pf-tag">Loja de presentes</span><span class="pf-city">Loja online</span></div><h3>Mahalo Personalizado</h3><p>Loja virtual de presentes e produtos personalizados.</p><span class="pf-link">Ver site no ar →</span></div>
+      </a>
+      <a class="pf reveal" href="https://beautysalon.app.br/" target="_blank" rel="noopener" data-proj="Beauty Salon">
+        <div class="pf-shot"><div class="pf-bar"><i></i><i></i><i></i><span class="mono">beautysalon.app.br</span></div><img src="/portfolio/beauty.webp" alt="Página inicial do site Beauty Salon" width="960" height="540" loading="lazy"></div>
+        <div class="pf-info"><div><span class="pf-tag">Sistema para salões</span><span class="pf-city">Atende todo o Brasil</span></div><h3>Beauty Salon</h3><p>Página de vendas de um sistema de agendamento para salões de beleza.</p><span class="pf-link">Ver site no ar →</span></div>
+      </a>
     </div>
   </div>
 </section>
@@ -749,6 +805,7 @@ requestAnimationFrame(draw);
     if (a.href.includes('wa.me')) gtag('event', 'clique_whatsapp', { local: a.id === 'wa' ? 'botao_flutuante' : 'link' });
     if (a.href.startsWith('tel:')) gtag('event', 'clique_telefone');
     if (a.href.includes('instagram.com')) gtag('event', 'clique_instagram');
+    if (a.dataset.proj) gtag('event', 'clique_portfolio', { projeto: a.dataset.proj });
   });
   document.getElementById('form').addEventListener('submit', () => gtag('event', 'generate_lead', { forma: 'formulario_whatsapp', plano: document.getElementById('f-plano').value }), true);
 }
