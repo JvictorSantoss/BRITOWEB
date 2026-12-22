@@ -165,7 +165,7 @@ header.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(14px);box-
 .page{padding:20px 22px 24px;min-height:340px;--c:var(--blue)}
 .pnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
 .plogo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem}
-.plogo i{width:22px;height:22px;border-radius:7px;background:var(--c);transition:background .5s}
+.plogo img{height:30px;width:30px;object-fit:contain;border-radius:7px;background:#fff;border:1px solid var(--line)}
 .plinks{display:flex;gap:10px}.plinks i{width:34px;height:7px;border-radius:4px;background:#e8ebf2}
 .phero{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center}
 .ptag{font-size:.68rem;font-weight:700;color:var(--c);transition:color .5s}
@@ -173,7 +173,7 @@ header.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(14px);box-
 .ptext i{display:block;height:7px;border-radius:4px;background:#e8ebf2;margin-bottom:7px}
 .pbtn{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:8px 14px;border-radius:9px;background:var(--c);color:#fff;font-size:.72rem;font-weight:700;transition:background .5s}
 .pimg{aspect-ratio:1;border-radius:14px;background:var(--c);position:relative;overflow:hidden;transition:background .5s}
-.pimg svg{position:absolute;inset:18%;width:64%;height:64%;color:rgba(255,255,255,.9)}
+.pimg img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain;background:#fff;border-radius:14px;padding:7%;box-sizing:border-box;z-index:1;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
 .pimg::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.25),transparent 60%)}
 .pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
 .pcards div{border:1px solid var(--line);border-radius:10px;padding:10px}
@@ -224,7 +224,7 @@ header.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(14px);box-
         </div>
         <div class="page build" id="page" style="position:relative">
           <div class="scan"></div>
-          <div class="pnav"><div class="plogo"><i></i><span id="pname"></span></div><div class="plinks"><i></i><i></i><i></i></div></div>
+          <div class="pnav"><div class="plogo"><img id="plogo" src="/portfolio/logos/silclean.webp" alt=""><span id="pname"></span></div><div class="plinks"><i></i><i></i><i></i></div></div>
           <div class="phero">
             <div>
               <div class="ptag" id="ptag"></div>
@@ -692,11 +692,11 @@ const icons = {
   nails: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M8 12h3M8 16h3M14 12h2M14 16h2"/></svg>'
 };
 const demos = [
-  { url: "silcleansertaozinho.com.br", name: "SilClean", tag: "Higienização · Sertãozinho", title: "Higienização profissional de estofados", c: "#0ea5e9", ic: "clean", msg: "Orçamento para limpar o sofá" },
-  { url: "pousadaportoparaiso.com.br", name: "Pousada Porto Paraíso", tag: "Pousada · Guarujá", title: "O paraíso escondido entre o mar e a mata", c: "#1e3a8a", ic: "house", msg: "Reserva para o feriado" },
-  { url: "paparazzijardim.com.br", name: "Paparazzi Jardim", tag: "Fotografia · Ilhéus", title: "Ensaios fotográficos na praia e em resorts", c: "#b8860b", ic: "camera", msg: "Agendar ensaio na praia" },
-  { url: "mahalopersonalizado.com.br", name: "Mahalo Personalizado", tag: "Loja online", title: "Presentes personalizados que encantam", c: "#8b6b54", ic: "gift", msg: "Pedido de copo personalizado" },
-  { url: "beautysalon.app.br", name: "Beauty Salon", tag: "Sistema para salões", title: "Sua agenda cheia todos os dias", c: "#7a1f5c", ic: "nails", msg: "Quero testar o sistema" }
+  { k: "silclean", url: "silcleansertaozinho.com.br", name: "SilClean", tag: "Higienização · Sertãozinho", title: "Higienização profissional de estofados", c: "#0ea5e9", ic: "clean", msg: "Orçamento para limpar o sofá" },
+  { k: "pousada", url: "pousadaportoparaiso.com.br", name: "Pousada Porto Paraíso", tag: "Pousada · Guarujá", title: "O paraíso escondido entre o mar e a mata", c: "#1e3a8a", ic: "house", msg: "Reserva para o feriado" },
+  { k: "paparazzi", url: "paparazzijardim.com.br", name: "Paparazzi Jardim", tag: "Fotografia · Ilhéus", title: "Ensaios fotográficos na praia e em resorts", c: "#b8860b", ic: "camera", msg: "Agendar ensaio na praia" },
+  { k: "mahalo", url: "mahalopersonalizado.com.br", name: "Mahalo Personalizado", tag: "Loja online", title: "Presentes personalizados que encantam", c: "#8b6b54", ic: "gift", msg: "Pedido de copo personalizado" },
+  { k: "beauty", url: "beautysalon.app.br", name: "Beauty Salon", tag: "Sistema para salões", title: "Sua agenda cheia todos os dias", c: "#7a1f5c", ic: "nails", msg: "Quero testar o sistema" }
 ];
 const page = $('page');
 async function loop() {
@@ -706,7 +706,8 @@ async function loop() {
     await wait(500);
     page.style.setProperty('--c', d.c);
     $('pname').textContent = d.name; $('ptag').textContent = d.tag; $('ptitle').textContent = d.title;
-    $('pimg').innerHTML = icons[d.ic];
+    $('pimg').innerHTML = `<img src="/portfolio/logos/${d.k}.webp" alt="Logo ${d.name}">`;
+    $('plogo').src = `/portfolio/logos/${d.k}.webp`;
     $('url').textContent = "";
     await typeInto($('url'), d.url, 40);
     page.classList.remove('build');
