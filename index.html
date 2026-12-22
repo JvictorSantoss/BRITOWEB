@@ -698,6 +698,28 @@ const demos = [
   { url: "mahalopersonalizado.com.br", name: "Mahalo Personalizado", tag: "Loja online", title: "Presentes personalizados que encantam", c: "#8b6b54", ic: "gift", msg: "Pedido de copo personalizado" },
   { url: "beautysalon.app.br", name: "Beauty Salon", tag: "Sistema para salões", title: "Sua agenda cheia todos os dias", c: "#7a1f5c", ic: "nails", msg: "Quero testar o sistema" }
 ];
+const page = $('page');
+async function loop() {
+  for (let k = 0; ; k = (k + 1) % demos.length) {
+    const d = demos[k];
+    page.classList.add('build'); $('toast').classList.remove('show');
+    await wait(500);
+    page.style.setProperty('--c', d.c);
+    $('pname').textContent = d.name; $('ptag').textContent = d.tag; $('ptitle').textContent = d.title;
+    $('pimg').innerHTML = icons[d.ic];
+    $('url').textContent = "";
+    await typeInto($('url'), d.url, 40);
+    page.classList.remove('build');
+    await wait(1300);
+    $('tmsg').textContent = `${d.msg} · agora`;
+    $('toast').classList.add('show');
+    await wait(3200);
+  }
+}
+loop();
+
+
+
 /* busca no Google */
 const searches = [
   ["higienização de sofá perto de mim", "Sua empresa · Higienização", "suaempresa.com.br"],
