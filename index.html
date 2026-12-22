@@ -242,7 +242,7 @@ header.scrolled{background:rgba(255,255,255,.85);backdrop-filter:blur(14px);box-
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></div>
         <div><b>Novo pedido de orçamento</b><span id="tmsg">pelo site · agora</span></div>
       </div>
-      <p class="sample">Empresas fictícias, só para ilustrar.</p>
+      <p class="sample">Projetos reais feitos pela BritoWeb.</p>
     </div>
   </div>
 </section>
@@ -685,43 +685,25 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 
 /* navegador que monta sites de exemplo */
 const icons = {
-  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="7"/></svg>',
-  tooth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M7 3c-3 0-4 3-3.5 6S5 14 6 17s1 4 2.5 4S10 15 12 15s2 6 3.5 6S17 20 18 17s2.5-5 3-8-0.5-6-3.5-6c-2 0-3 1-5.5 1S9 3 7 3z"/></svg>',
-  food: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h18a9 9 0 0 1-18 0zM7 8c0-2 2-2 2-4M12 8c0-2 2-2 2-4M17 8c0-2 2-2 2-4"/></svg>',
-  shop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6"/></svg>'
+  clean: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5M2 18h20M6 18v2M18 18v2"/><path d="M12 2l1 2.5L15.5 5 13 6l-1 2.5L11 6 8.5 5 11 4.5z"/></svg>',
+  house: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/><path d="M2 21c3-1.5 5-1.5 8 0s5 1.5 8 0 3-1 4-1"/></svg>',
+  camera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="4"/></svg>',
+  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C9 9 7 7.5 8 5.5S12 6 12 9zM12 9c3 0 5-1.5 4-3.5S12 6 12 9z"/></svg>',
+  nails: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M8 12h3M8 16h3M14 12h2M14 16h2"/></svg>'
 };
 const demos = [
-  { url: "metalurgicaaurora.com.br", name: "Metalúrgica Aurora", tag: "Indústria · Sertãozinho", title: "Caldeiraria e usinagem para o setor sucroenergético", c: "#2f6bff", ic: "gear", msg: "Cotação de peças usinadas" },
-  { url: "sorrisoclinica.com.br", name: "Clínica Sorriso", tag: "Saúde · Ribeirão Preto", title: "Seu sorriso cuidado por quem entende", c: "#00a05a", ic: "tooth", msg: "Agendar avaliação" },
-  { url: "cantinadapraca.com.br", name: "Cantina da Praça", tag: "Restaurante · Sertãozinho", title: "Massas artesanais, peça pelo WhatsApp", c: "#e6261f", ic: "food", msg: "Pedido para hoje à noite" },
-  { url: "casaverdeutilidades.com.br", name: "Casa Verde", tag: "Comércio · Pontal", title: "Tudo para sua casa, perto de você", c: "#ff8a00", ic: "shop", msg: "Tem pronta entrega?" }
+  { url: "silcleansertaozinho.com.br", name: "SilClean", tag: "Higienização · Sertãozinho", title: "Higienização profissional de estofados", c: "#0ea5e9", ic: "clean", msg: "Orçamento para limpar o sofá" },
+  { url: "pousadaportoparaiso.com.br", name: "Pousada Porto Paraíso", tag: "Pousada · Guarujá", title: "O paraíso escondido entre o mar e a mata", c: "#1e3a8a", ic: "house", msg: "Reserva para o feriado" },
+  { url: "paparazzijardim.com.br", name: "Paparazzi Jardim", tag: "Fotografia · Ilhéus", title: "Ensaios fotográficos na praia e em resorts", c: "#b8860b", ic: "camera", msg: "Agendar ensaio na praia" },
+  { url: "mahalopersonalizado.com.br", name: "Mahalo Personalizado", tag: "Loja online", title: "Presentes personalizados que encantam", c: "#8b6b54", ic: "gift", msg: "Pedido de copo personalizado" },
+  { url: "beautysalon.app.br", name: "Beauty Salon", tag: "Sistema para salões", title: "Sua agenda cheia todos os dias", c: "#7a1f5c", ic: "nails", msg: "Quero testar o sistema" }
 ];
-const page = $('page');
-async function loop() {
-  for (let k = 0; ; k = (k + 1) % demos.length) {
-    const d = demos[k];
-    page.classList.add('build'); $('toast').classList.remove('show');
-    await wait(500);
-    page.style.setProperty('--c', d.c);
-    $('pname').textContent = d.name; $('ptag').textContent = d.tag; $('ptitle').textContent = d.title;
-    $('pimg').innerHTML = icons[d.ic];
-    $('url').textContent = "";
-    await typeInto($('url'), d.url, 40);
-    page.classList.remove('build');
-    await wait(1300);
-    $('tmsg').textContent = `${d.msg} · agora`;
-    $('toast').classList.add('show');
-    await wait(3200);
-  }
-}
-loop();
-
 /* busca no Google */
 const searches = [
-  ["metalúrgica em sertãozinho", "Metalúrgica Aurora · Sertãozinho - SP", "metalurgicaaurora.com.br"],
-  ["dentista perto de mim", "Clínica Sorriso · Ribeirão Preto - SP", "sorrisoclinica.com.br"],
-  ["restaurante em sertãozinho", "Cantina da Praça · Sertãozinho - SP", "cantinadapraca.com.br"],
-  ["criação de site sertãozinho", "BritoWeb · Sites em Sertãozinho - SP", "britoweb.com.br"]
+  ["higienização de sofá perto de mim", "Sua empresa · Higienização", "suaempresa.com.br"],
+  ["pousada no guarujá", "Sua pousada · Guarujá - SP", "suapousada.com.br"],
+  ["fotógrafo de ensaio na praia", "Seu estúdio · Fotografia", "seuestudio.com.br"],
+  ["loja de presentes personalizados", "Sua loja · Presentes", "sualoja.com.br"]
 ];
 const res = $('res');
 (async function gl() {
